@@ -10,6 +10,7 @@ import {
 } from "@/components/dashboard/DashboardAddresses";
 import { useCart } from "@/lib/cart";
 import {
+  CART_RESERVATION_MINUTES,
   CheckoutError,
   placeOrder,
   redirectToGateway,
@@ -274,6 +275,13 @@ export function CheckoutContent() {
               <p className="rounded-xl border border-[#e8b4ae] bg-[#fdeceb] px-4 py-3 text-right text-xs font-bold leading-6 text-[#c0392b]">
                 هزینهٔ ارسال به‌صورت تیپاکس پس‌کرایه است و توسط مشتری درب
                 منزل پرداخت می‌شود.
+              </p>
+              <p className="rounded-xl bg-[#fff8e8] px-4 py-3 text-right text-xs leading-6 text-[#8a6a1f]">
+                موجودی این سفارش تا{" "}
+                {CART_RESERVATION_MINUTES.toLocaleString("fa-IR")} دقیقه
+                رزرو شده است. پرداخت را در همین مهلت کامل کنید؛ در غیر
+                این صورت موجودی آزاد می‌شود و باید دوباره از سبد ادامه
+                دهید.
               </p>
             </div>
           )}

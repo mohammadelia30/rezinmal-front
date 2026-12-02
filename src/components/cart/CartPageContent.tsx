@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/Container";
+import { CART_RESERVATION_MINUTES } from "@/lib/checkout";
 import { formatProductPrice, parseProductPrice } from "@/lib/price";
 import { useCart } from "@/lib/cart";
 
@@ -146,6 +147,11 @@ export function CartPageContent() {
 
           <p className="mt-3 text-right text-xs leading-5 text-muted">
             هزینهٔ بسته‌بندی و کد تخفیف در مرحلهٔ بعد محاسبه می‌شود. کرایهٔ ارسال تیپاکس درب منزل پرداخت می‌شود.
+          </p>
+          <p className="mt-2 text-right text-xs leading-5 text-muted">
+            با ورود به پرداخت، موجودی تا{" "}
+            {CART_RESERVATION_MINUTES.toLocaleString("fa-IR")} دقیقه برای
+            شما رزرو می‌شود؛ اگر پرداخت کامل نشود، سبد آزاد می‌گردد.
           </p>
 
           {/* مهمان در /checkout به ورود هدایت می‌شود و بعد به همین مسیر برمی‌گردد */}

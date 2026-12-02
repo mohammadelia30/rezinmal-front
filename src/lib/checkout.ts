@@ -26,6 +26,9 @@ export type ServerCart = {
   total_amount: number;
 };
 
+/** هم‌راستا با CART_ITEM_EXPIRATION_MINUTES در بک‌اند */
+export const CART_RESERVATION_MINUTES = 30;
+
 /** پیام‌های انگلیسی بک‌اند که مشتری ممکن است ببیند. */
 const MESSAGES: [RegExp, string][] = [
   [/coupon inactive/i, "این کد تخفیف غیرفعال است."],
@@ -36,6 +39,7 @@ const MESSAGES: [RegExp, string][] = [
   [/invalid coupon/i, "کد تخفیف معتبر نیست."],
   [/not enough|insufficient stock|available stock/i, "موجودی یکی از محصولات کافی نیست. تعداد را کم کنید."],
   [/inventory does not exist|not active|not available/i, "یکی از محصولات دیگر قابل خرید نیست. آن را از سبد حذف کنید."],
+  [/cart item has expired|has expired/i, `مهلت رزرو موجودی (${CART_RESERVATION_MINUTES.toLocaleString("fa-IR")} دقیقه) تمام شد. دوباره ادامه دهید.`],
   [/cart is empty/i, "سبد خرید خالی است."],
   [/does not belong to you/i, "آدرس انتخاب‌شده معتبر نیست."],
   [/merchant id|callback url/i, "درگاه پرداخت هنوز تنظیم نشده است. لطفاً با پشتیبانی تماس بگیرید."],
