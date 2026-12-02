@@ -84,31 +84,35 @@ export function DashboardOrders({ orders }: { orders: DashboardOrder[] }) {
           {/* ریز مبالغ: مشتری باید ببیند هزینهٔ ارسال در مبلغ نهایی
               حساب شده است */}
           <dl className="mt-4 space-y-2 border-t border-[#efe6d4] pt-4 text-sm">
-            <div className="flex items-center justify-between gap-3">
-              <dd className="font-medium text-foreground">
+            <div className="flex items-start justify-between gap-3">
+              <dd className="shrink-0 font-medium text-foreground">
                 {formatPrice(order.subtotal)}
               </dd>
-              <dt className="text-muted">جمع کالاها</dt>
+              <dt className="min-w-0 text-right text-muted">جمع کالاها</dt>
             </div>
             {order.discount > 0 ? (
-              <div className="flex items-center justify-between gap-3 text-[#2f6b45]">
-                <dd className="font-medium">{formatPrice(order.discount)}−</dd>
-                <dt>تخفیف</dt>
+              <div className="flex items-start justify-between gap-3 text-[#2f6b45]">
+                <dd className="shrink-0 font-medium">
+                  {formatPrice(order.discount)}−
+                </dd>
+                <dt className="min-w-0 text-right">تخفیف</dt>
               </div>
             ) : null}
-            <div className="flex items-center justify-between gap-3">
-              <dd className="font-medium text-foreground">
+            <div className="flex items-start justify-between gap-3">
+              <dd className="shrink-0 font-medium text-foreground">
                 {order.shippingCost > 0
                   ? formatPrice(order.shippingCost)
                   : "رایگان"}
               </dd>
-              <dt className="text-muted">
+              <dt className="min-w-0 text-right text-muted">
                 هزینهٔ بسته‌بندی ({SHIPPING_LABELS[order.shippingType]})
               </dt>
             </div>
-            <div className="flex items-center justify-between gap-3 border-t border-[#efe6d4] pt-2 font-bold">
-              <dd className="text-brand">{formatPrice(order.totalAmount)}</dd>
-              <dt className="text-foreground">مبلغ نهایی</dt>
+            <div className="flex items-start justify-between gap-3 border-t border-[#efe6d4] pt-2 font-bold">
+              <dd className="shrink-0 text-brand">
+                {formatPrice(order.totalAmount)}
+              </dd>
+              <dt className="min-w-0 text-right text-foreground">مبلغ نهایی</dt>
             </div>
           </dl>
 

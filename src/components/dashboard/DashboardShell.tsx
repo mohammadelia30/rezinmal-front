@@ -55,15 +55,15 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-dvh flex-col bg-[#f6f1e7]">
       <Header />
 
-      <main className="flex-1 py-6 sm:py-8">
+      <main className="flex-1 pb-6 pt-4 sm:py-8">
         <Container>
-          <div className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
-            <div className="text-right">
-              <p className="text-sm text-muted">حساب کاربری</p>
-              <h1 className="mt-1 text-2xl font-bold text-foreground sm:text-3xl">
+          <div className="mb-4 flex items-start justify-between gap-3 sm:mb-8 sm:items-end">
+            <div className="min-w-0 text-right">
+              <p className="text-xs text-muted sm:text-sm">حساب کاربری</p>
+              <h1 className="mt-0.5 truncate text-xl font-bold text-foreground sm:mt-1 sm:text-3xl">
                 سلام، {displayName}
               </h1>
-              <p className="mt-1 text-sm text-muted" dir="ltr">
+              <p className="mt-0.5 text-xs text-muted sm:mt-1 sm:text-sm" dir="ltr">
                 {formatPhoneDisplay(user.phone)}
               </p>
             </div>
@@ -71,32 +71,32 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={handleLogout}
-              className="self-start rounded-xl border border-[#e6dcc2] bg-white px-4 py-2 text-sm font-medium text-[#8a3a3a] transition hover:bg-[#fff5f5] sm:self-auto"
+              className="shrink-0 rounded-xl border border-[#e6dcc2] bg-white px-3 py-2 text-xs font-medium text-[#8a3a3a] transition hover:bg-[#fff5f5] sm:px-4 sm:text-sm"
             >
-              خروج از حساب
+              خروج
             </button>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8">
-            <aside className="rounded-2xl bg-white p-3 shadow-[0_4px_20px_rgba(78,42,84,0.06)]">
+          <div className="grid gap-4 sm:gap-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-8">
+            <aside className="rounded-2xl bg-white p-2 shadow-[0_4px_20px_rgba(78,42,84,0.06)] sm:p-3">
               <nav aria-label="منوی داشبورد">
-                <ul className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
+                <ul className="grid grid-cols-3 gap-1.5 sm:grid-cols-3 lg:flex lg:flex-col lg:gap-2">
                   {navItems.map((item) => {
                     const active = item.exact
                       ? pathname === item.href
                       : pathname.startsWith(item.href);
 
                     return (
-                      <li key={item.href} className="shrink-0 lg:shrink">
+                      <li key={item.href} className="min-w-0">
                         <Link
                           href={item.href}
-                          className={`block whitespace-nowrap rounded-xl px-4 py-3 text-sm font-medium transition ${
+                          className={`flex min-h-11 items-center justify-center rounded-xl px-2 py-2.5 text-center text-xs font-medium transition sm:min-h-0 sm:justify-start sm:px-4 sm:py-3 sm:text-sm lg:text-right ${
                             active
                               ? "bg-brand text-white"
                               : "text-[#4a3a50] hover:bg-brand-mist hover:text-brand"
                           }`}
                         >
-                          {item.label}
+                          <span className="line-clamp-1">{item.label}</span>
                         </Link>
                       </li>
                     );
@@ -105,7 +105,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               </nav>
             </aside>
 
-            <section>{children}</section>
+            <section className="min-w-0">{children}</section>
           </div>
         </Container>
       </main>

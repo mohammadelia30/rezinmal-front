@@ -24,13 +24,15 @@ export function Header({ links = navLinks }: HeaderProps) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open && !searchOpen) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      setSearchOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, searchOpen]);
 
   return (
     <header className="sticky top-0 z-50 bg-[#f6f1e7]/95 backdrop-blur-sm md:bg-background/95">
@@ -45,7 +47,10 @@ export function Header({ links = navLinks }: HeaderProps) {
             className="rounded-lg p-1.5 text-[#33203c] transition hover:bg-brand-mist"
             aria-label={open ? "بستن منو" : "باز کردن منو"}
             aria-expanded={open}
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => {
+              setSearchOpen(false);
+              setOpen((value) => !value);
+            }}
           >
             <MenuIcon className="h-6 w-6" />
           </button>
@@ -62,7 +67,10 @@ export function Header({ links = navLinks }: HeaderProps) {
               type="button"
               aria-label={searchOpen ? "بستن جست‌وجو" : "جست‌وجو"}
               aria-expanded={searchOpen}
-              onClick={() => setSearchOpen((value) => !value)}
+              onClick={() => {
+                setOpen(false);
+                setSearchOpen((value) => !value);
+              }}
               className="p-1"
             >
               <svg
@@ -89,6 +97,15 @@ export function Header({ links = navLinks }: HeaderProps) {
             </Link>
           </div>
         </div>
+
+        {searchOpen ? (
+          <div
+            className="border-t border-brand-soft/40 bg-[#f6f1e7] px-4 py-3"
+            dir="rtl"
+          >
+            <SiteSearch autoFocus onDone={() => setSearchOpen(false)} />
+          </div>
+        ) : null}
 
         {open ? (
           <nav
@@ -117,12 +134,6 @@ export function Header({ links = navLinks }: HeaderProps) {
       <Container className="relative hidden h-16 items-center justify-between md:flex md:h-20">
         <BrandLogo className="relative z-10" />
 
-        {searchOpen ? (
-          <div className="border-t border-[#efe6d4] px-4 py-3">
-            <SiteSearch autoFocus onDone={() => setSearchOpen(false)} />
-          </div>
-        ) : null}
-
         <nav
           className="absolute inset-x-0 flex items-center justify-center gap-4 px-24 lg:gap-8 xl:gap-10"
           aria-label="منوی اصلی"
@@ -139,7 +150,7 @@ export function Header({ links = navLinks }: HeaderProps) {
         </nav>
 
         <div className="relative z-10 flex items-center gap-3 text-foreground">
-          <SiteSearch className="hidden w-44 lg:block xl:w-56" />
+          <SiteSearch className="w-44 xl:w-56" />
           <CartLink />
           <Link
             href="/dashboard"

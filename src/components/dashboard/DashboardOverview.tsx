@@ -17,10 +17,12 @@ function StatCard({
   hint: string;
 }) {
   return (
-    <div className="rounded-2xl bg-white p-5 shadow-[0_4px_20px_rgba(78,42,84,0.06)]">
-      <p className="text-sm text-muted">{label}</p>
-      <p className="mt-2 text-3xl font-bold text-brand">{value}</p>
-      <p className="mt-2 text-xs text-muted">{hint}</p>
+    <div className="rounded-2xl bg-white p-4 shadow-[0_4px_20px_rgba(78,42,84,0.06)] sm:p-5">
+      <p className="text-xs text-muted sm:text-sm">{label}</p>
+      <p className="mt-1.5 text-2xl font-bold text-brand sm:mt-2 sm:text-3xl">
+        {value}
+      </p>
+      <p className="mt-1.5 text-[11px] text-muted sm:mt-2 sm:text-xs">{hint}</p>
     </div>
   );
 }
