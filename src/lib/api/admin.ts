@@ -101,11 +101,15 @@ function toAdminOrder(order: ApiOrder): AdminOrder {
 
 function toAdminInvoice(order: ApiOrder): AdminInvoice {
   const shippingCost = order.shipping_cost ?? 0;
+  // مرجوعی فقط وقتی معنا دارد که پول گرفته شده و بعد سفارش لغو شده
+  // باشد. قبلاً هر لغوِ پرداخت‌نشده هم «مرجوعی» می‌شد و ادمین فکر
+  // می‌کرد خودش مرجوع زده است.
+  const cancelled = mapOrderStatus(order.status) === "cancelled";
   const status: InvoiceStatus = order.paid_at
-    ? "paid"
-    : mapOrderStatus(order.status) === "cancelled"
+    ? cancelled
       ? "refunded"
-      : "unpaid";
+      : "paid"
+    : "unpaid";
 
   return {
     id: String(order.id),
@@ -149,7 +153,11 @@ export async function getAdminOrders(): Promise<AdminOrder[]> {
 export async function getAdminInvoices(): Promise<AdminInvoice[]> {
   const orders = await serverApiFetch<ApiOrder[]>(API_PATHS.orders);
   if (!Array.isArray(orders)) return [];
-  return orders.map(toAdminInvoice);
+  // صدور فاکتور فقط برای سفارش‌های پرداخت‌شده؛ در انتظار پرداخت و
+  // لغوهای بدون پرداخت اینجا نمی‌آیند.
+  return orders
+    .filter((order) => Boolean(order.paid_at))
+    .map(toAdminInvoice);
 }
 
 /**
@@ -179,7 +187,10 @@ export async function getTrashedInvoices(): Promise<AdminInvoice[]> {
     API_PATHS.ordersTrash,
   );
   const orders = Array.isArray(data) ? data : (data?.results ?? []);
-  return Array.isArray(orders) ? orders.map(toAdminInvoice) : [];
+  if (!Array.isArray(orders)) return [];
+  return orders
+    .filter((order) => Boolean(order.paid_at))
+    .map(toAdminInvoice);
 }
 
 /**

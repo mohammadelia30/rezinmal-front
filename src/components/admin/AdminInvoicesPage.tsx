@@ -83,7 +83,7 @@ export function AdminInvoicesPage({
     <div>
       <AdminPageHeader
         title="فاکتورها"
-        description="مشاهده فاکتورهای صادرشده و وضعیت پرداخت"
+        description="فقط سفارش‌های پرداخت‌شده؛ برای صدور و چاپ فاکتور"
       />
 
       <div className="mb-4 flex flex-wrap justify-end gap-2">
