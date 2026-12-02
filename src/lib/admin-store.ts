@@ -35,6 +35,7 @@ const API_MESSAGES: [RegExp, string][] = [
   [/permission/i, "دسترسی لازم برای این کار را ندارید."],
   [/this field is required/i, "همهٔ فیلدهای لازم را پر کنید."],
   [/invalid pk|does not exist/i, "مورد انتخاب‌شده دیگر وجود ندارد."],
+  [/protected|cannot delete|referenced|ارجاع دارد|حذف نمی‌شود/i, "این نسخه در سفارش یا جای دیگری استفاده شده و حذف نمی‌شود."],
 ];
 
 /**
