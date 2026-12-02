@@ -32,16 +32,16 @@ export function Header({ links = navLinks }: HeaderProps) {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#f6f1e7]/95 backdrop-blur-sm md:bg-background/95">
+    <header className="sticky top-0 z-[60] bg-[#f6f1e7]/95 backdrop-blur-sm md:bg-background/95">
       {/* Mobile — Figma 25:93 */}
       <div className="md:hidden">
         <div
-          className="flex h-14 items-center justify-between px-4"
+          className="grid h-14 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3"
           dir="ltr"
         >
           <button
             type="button"
-            className="rounded-lg p-1.5 text-[#33203c] transition hover:bg-brand-mist"
+            className="relative z-10 rounded-lg p-1.5 text-[#33203c] transition hover:bg-brand-mist"
             aria-label={open ? "بستن منو" : "باز کردن منو"}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
@@ -50,17 +50,17 @@ export function Header({ links = navLinks }: HeaderProps) {
           </button>
 
           <BrandLogo
-            className="gap-1.5"
-            imageClassName="h-7 w-7 rounded-full object-cover"
-            textClassName="text-base font-bold text-brand"
+            className="mx-auto min-w-0 justify-center gap-1.5 overflow-hidden"
+            imageClassName="h-7 w-7 shrink-0 rounded-full object-cover"
+            textClassName="truncate text-base font-bold text-brand"
             size={28}
           />
 
-          <div className="flex items-center gap-2.5 text-[#33203c]">
+          <div className="relative z-10 flex items-center gap-1 text-[#33203c]">
             <Link
               href="/search"
               aria-label="جست‌وجو"
-              className="inline-flex size-9 items-center justify-center rounded-lg p-1"
+              className="inline-flex size-10 items-center justify-center rounded-lg"
               onClick={() => setOpen(false)}
             >
               <svg
@@ -69,14 +69,18 @@ export function Header({ links = navLinks }: HeaderProps) {
                 stroke="currentColor"
                 strokeWidth="1.8"
                 aria-hidden
-                className="size-[18px]"
+                className="size-5"
               >
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" strokeLinecap="round" />
               </svg>
             </Link>
             <CartLink mobile />
-            <Link href="/dashboard" aria-label="حساب کاربری" className="p-1">
+            <Link
+              href="/dashboard"
+              aria-label="حساب کاربری"
+              className="inline-flex size-10 items-center justify-center rounded-lg"
+            >
               <Image
                 src="/images/figma/icon-user-mobile.svg"
                 alt=""

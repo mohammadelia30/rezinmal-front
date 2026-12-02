@@ -76,7 +76,7 @@ export function MaterialChannelsPopup() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="channels-popup-title"
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center"
+      className="fixed inset-0 z-40 flex items-end justify-center bg-black/40 p-4 sm:items-center"
     >
       {/* کلیک روی پس‌زمینه هم می‌بندد */}
       <button
