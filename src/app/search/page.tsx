@@ -3,6 +3,7 @@ import { Container } from "@/components/Container";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ProductCard } from "@/components/ProductCard";
+import { SearchPageForm } from "@/components/search/SearchPageForm";
 import { shopNavLinks } from "@/data/home";
 import { searchProducts } from "@/lib/api/search";
 
@@ -39,13 +40,15 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             {query ? `نتایج جست‌وجو برای «${query}»` : "جست‌وجو"}
           </h1>
 
+          <SearchPageForm initialQuery={query} />
+
           {query ? (
-            <p className="mt-1 text-right text-sm text-muted">
+            <p className="mt-3 text-right text-sm text-muted">
               {products.length.toLocaleString("fa-IR")} محصول پیدا شد
             </p>
           ) : (
-            <p className="mt-1 text-right text-sm text-muted">
-              عبارتی را در کادر جست‌وجوی بالای صفحه وارد کنید.
+            <p className="mt-3 text-right text-sm text-muted">
+              نام محصول را بنویسید و جست‌وجو را بزنید.
             </p>
           )}
 

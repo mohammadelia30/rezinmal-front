@@ -20,19 +20,16 @@ type HeaderProps = {
 };
 
 export function Header({ links = navLinks }: HeaderProps) {
-  const [searchOpen, setSearchOpen] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (!open && !searchOpen) return;
+    if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setOpen(false);
-      setSearchOpen(false);
+      if (event.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, searchOpen]);
+  }, [open]);
 
   return (
     <header className="sticky top-0 z-50 bg-[#f6f1e7]/95 backdrop-blur-sm md:bg-background/95">
@@ -47,10 +44,7 @@ export function Header({ links = navLinks }: HeaderProps) {
             className="rounded-lg p-1.5 text-[#33203c] transition hover:bg-brand-mist"
             aria-label={open ? "بستن منو" : "باز کردن منو"}
             aria-expanded={open}
-            onClick={() => {
-              setSearchOpen(false);
-              setOpen((value) => !value);
-            }}
+            onClick={() => setOpen((value) => !value)}
           >
             <MenuIcon className="h-6 w-6" />
           </button>
@@ -63,15 +57,11 @@ export function Header({ links = navLinks }: HeaderProps) {
           />
 
           <div className="flex items-center gap-2.5 text-[#33203c]">
-            <button
-              type="button"
-              aria-label={searchOpen ? "بستن جست‌وجو" : "جست‌وجو"}
-              aria-expanded={searchOpen}
-              onClick={() => {
-                setOpen(false);
-                setSearchOpen((value) => !value);
-              }}
-              className="p-1"
+            <Link
+              href="/search"
+              aria-label="جست‌وجو"
+              className="inline-flex size-9 items-center justify-center rounded-lg p-1"
+              onClick={() => setOpen(false)}
             >
               <svg
                 viewBox="0 0 24 24"
@@ -84,7 +74,7 @@ export function Header({ links = navLinks }: HeaderProps) {
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" strokeLinecap="round" />
               </svg>
-            </button>
+            </Link>
             <CartLink mobile />
             <Link href="/dashboard" aria-label="حساب کاربری" className="p-1">
               <Image
@@ -97,15 +87,6 @@ export function Header({ links = navLinks }: HeaderProps) {
             </Link>
           </div>
         </div>
-
-        {searchOpen ? (
-          <div
-            className="border-t border-brand-soft/40 bg-[#f6f1e7] px-4 py-3"
-            dir="rtl"
-          >
-            <SiteSearch autoFocus onDone={() => setSearchOpen(false)} />
-          </div>
-        ) : null}
 
         {open ? (
           <nav
